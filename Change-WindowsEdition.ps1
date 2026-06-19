@@ -86,7 +86,7 @@ try {
     Write-Host "Error details: $_" -ForegroundColor Red
     Write-Host ""
     Write-Host "Troubleshooting steps:" -ForegroundColor Yellow
-    Write-Host "1. Ensure you're running as Administrator" -ForegroundColor Yellow
+    Write-Host "1. Ensure you are running as Administrator" -ForegroundColor Yellow
     Write-Host "2. Check your internet connection (KMS activation requires it)" -ForegroundColor Yellow
     Write-Host "3. Try running the script again" -ForegroundColor Yellow
     Write-Host "4. Consider using the GitHub tool: TheMMC/In-Place_Upgrade_Helper" -ForegroundColor Yellow
