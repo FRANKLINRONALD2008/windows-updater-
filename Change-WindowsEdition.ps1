@@ -5,7 +5,7 @@
 # Check if running as Administrator
 if (-not ([Security.Principal.WindowsPrincipal] [Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole] "Administrator")) {
     Write-Host "ERROR: This script must be run as Administrator!" -ForegroundColor Red
-    Write-Host "Please right-click PowerShell and select 'Run as administrator'" -ForegroundColor Yellow
+    Write-Host "Please right-click PowerShell and select Run as administrator" -ForegroundColor Yellow
     Exit 1
 }
 
@@ -21,7 +21,7 @@ Write-Host "Current Windows Edition: $currentEdition" -ForegroundColor Green
 Write-Host ""
 
 # Warning message
-Write-Host "⚠️  WARNING:" -ForegroundColor Yellow
+Write-Host "WARNING:" -ForegroundColor Yellow
 Write-Host "- This will change your Windows edition to Pro" -ForegroundColor Yellow
 Write-Host "- Your system will be restarted after the change" -ForegroundColor Yellow
 Write-Host "- Ensure you have backed up important files" -ForegroundColor Yellow
@@ -29,7 +29,7 @@ Write-Host "- This process cannot be easily reversed without reinstalling" -Fore
 Write-Host ""
 
 # Confirm user wants to proceed
-$confirm = Read-Host "Do you want to proceed? (Type 'yes' to continue)"
+$confirm = Read-Host "Do you want to proceed? (Type yes to continue)"
 if ($confirm -ne "yes") {
     Write-Host "Operation cancelled." -ForegroundColor Yellow
     Exit 0
@@ -45,14 +45,14 @@ $proGVLK = "W269N-WFGWX-YVC9B-4J6C9-T83GV"
 
 try {
     Write-Host "Step 1: Setting Product Key to Windows 11 Pro GVLK..." -ForegroundColor Cyan
-    $licenseService = Get-WmiObject -Query 'select * from SoftwareLicensingService'
+    $licenseService = Get-WmiObject -Query "select * from SoftwareLicensingService"
     $licenseService.InstallProductKey($proGVLK) | Out-Null
-    Write-Host "✓ Product key set successfully" -ForegroundColor Green
+    Write-Host "Product key set successfully" -ForegroundColor Green
     Write-Host ""
     
     Write-Host "Step 2: Refreshing license status..." -ForegroundColor Cyan
     $licenseService.RefreshLicenseStatus() | Out-Null
-    Write-Host "✓ License status refreshed" -ForegroundColor Green
+    Write-Host "License status refreshed" -ForegroundColor Green
     Write-Host ""
     
     Write-Host "Step 3: Changing Windows edition..." -ForegroundColor Cyan
@@ -63,7 +63,7 @@ try {
     cscript.exe C:\Windows\System32\slmgr.vbs /skms kms.digiboy.ir | Out-Null
     cscript.exe C:\Windows\System32\slmgr.vbs /ato | Out-Null
     
-    Write-Host "✓ Edition change initiated" -ForegroundColor Green
+    Write-Host "Edition change initiated" -ForegroundColor Green
     Write-Host ""
     
     Write-Host "========================================" -ForegroundColor Green
@@ -87,8 +87,7 @@ try {
     Write-Host ""
     Write-Host "Troubleshooting steps:" -ForegroundColor Yellow
     Write-Host "1. Ensure you are running as Administrator" -ForegroundColor Yellow
-    Write-Host "2. Check your internet connection (KMS activation requires it)" -ForegroundColor Yellow
+    Write-Host "2. Check your internet connection" -ForegroundColor Yellow
     Write-Host "3. Try running the script again" -ForegroundColor Yellow
-    Write-Host "4. Consider using the GitHub tool: TheMMC/In-Place_Upgrade_Helper" -ForegroundColor Yellow
     Exit 1
 }
